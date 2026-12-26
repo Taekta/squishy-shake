@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finish viewer</title>
+<link rel="stylesheet" href="./materials-view.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <input id="search" type="search" placeholder="Search finishes" autocomplete="off">
+    <div id="filters">
+      <button data-f="all" class="on">All</button><button data-f="keep">Keep</button><button data-f="drop">Drop</button><button data-f="none">Unmarked</button>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <section id="stage">
+    <canvas id="gl"></canvas>
+    <div id="title"><b id="fname">-</b><span id="fgroup"></span></div>
+    <div id="marks">
+      <button id="prev" title="Previous (left arrow)">Prev</button>
+      <button id="keep" title="Keep (K)">Keep</button>
+      <button id="drop" title="Drop (X)">Drop</button>
+      <button id="pin" title="Add to compare (P)">Compare</button>
+      <button id="next" title="Next (right arrow)">Next</button>
+    </div>
+    <button id="listBtn">Finishes</button>
+    <button id="setBtn">Settings</button>
+  </section>
+  <div id="panel">
+    <div class="row"><span>Shape</span><div id="shapes" class="seg"></div></div>
+    <div class="row"><span>Colour</span><div class="seg"><input id="colour" type="color" value="#e8573d"><button id="own" class="on">Finish's own</button></div></div>
+    <div class="row"><span>Background</span><div id="bgs" class="seg"></div></div>
+    <div class="row"><span>Objects</span><div id="objs" class="seg"><button data-n="1" class="on">1</button><button data-n="3">3</button><button data-n="5">5</button><button id="mixed">Mixed finishes</button></div></div>
+    <div class="row"><span>Spin</span><div class="seg"><button id="spin" class="on">On</button><input id="speed" type="range" min="0" max="2" step="0.05" value="0.35"></div></div>
+    <div class="row"><span>Size</span><input id="zoom" type="range" min="0.5" max="2.5" step="0.02" value="1"></div>
+    <div class="row"><span>Compare</span><div class="seg"><button id="clearPins">Clear (<i id="npin">0</i>)</button></div></div>
+    <div class="row"><span>My picks</span><div class="seg"><button id="copy">Copy list</button><i id="copied"></i></div></div>
+    <p class="hint">Drag the object to turn it. Wheel or pinch to zoom. Keys: left/right arrows, K keep, X drop, P compare.</p>
+    <button id="closeSheet" class="wide">Close</button>
+  </div>
+</div>
+<div id="err"></div>
+<script type="module" src="./materials-view.js"></script>
+</body>
+</html>

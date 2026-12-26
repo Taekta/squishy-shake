@@ -1,0 +1,8 @@
+Squishy Shake
+
+three.js, MIT License, https://threejs.org
+Soft-body physics adapted from holtsetio/softbodies, MIT License, https://github.com/holtsetio/softbodies
+Diamond shader adapted from "Diamond Drop" by Ehsan Moradi, MIT License (see diamond/LICENSE.txt)
+Live reflections and glow adapted from three.js examples (glow: Shaochun Lin), MIT License
+Metal colours: physicallybased.info by Anton Palmqvist, CC-BY
+Studio lighting picture: Poly Haven, CC0, https://polyhaven.com

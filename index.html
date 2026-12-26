@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141518">
+<title>Squishy Shake</title>
+<link rel="stylesheet" href="./shake.css">
+</head><body>
+<button id="gear" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+
+<button id="pause" type="button" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+
+<button id="redrop" type="button" aria-label="Drop again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
+<button id="topView" type="button" aria-label="Top view" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="matOverlay" hidden><iframe id="matFrame" title="Materials" allow="fullscreen"></iframe></div>
+<div id="fps" aria-hidden="true"></div>
+
+<section id="menu" aria-label="Menu" inert>
+  <nav id="tabs" role="tablist">
+    <button type="button" role="tab" data-page="models">Models</button>
+    <button type="button" role="tab" data-page="edit">Edit</button>
+    <button type="button" role="tab" data-page="box">Box</button>
+    <button type="button" role="tab" data-page="light">Light</button>
+    <button type="button" role="tab" data-page="editor" id="tabEditor" hidden>Finishes</button>
+  </nav>
+
+  <div id="pageModels" class="page">
+    <div class="line"><span id="onCount"></span><span class="acts"><button id="allOn" type="button">All</button><button id="allOff" type="button">None</button></span></div>
+    <div id="gridModels" class="scroll tiles"></div>
+  </div>
+
+  <div id="pageEdit" class="page scroll">
+    <div class="line who"><button id="back" type="button">Back</button><span id="targetName"></span><button id="targetAll" type="button">All</button></div>
+    <div id="feelSets" class="sets">
+      <div class="set col"><span>5 presets: tap one, choose a finish, press Set</span><div id="presetRow" class="seg presets"></div></div>
+      <div class="set"><span>Physics</span><div id="feelMat" class="seg wrap"></div></div>
+      <label class="set"><span>Softness</span><input id="feelSoft" type="range" min="0" max="100" step="1" value="40"><output id="feelSoftVal">40</output></label>
+      <label class="set"><span>Bounce</span><input id="feelBounce" type="range" min="0" max="100" step="1" value="0"><output id="feelBounceVal">0</output></label>
+      <label class="set"><span>Size</span><input id="feelSize" type="range" min="50" max="150" step="5" value="100"><output id="feelSizeVal">100%</output></label>
+      <div class="set foot"><span>Tap a model in the box to pick it</span><button id="feelReset" type="button">Reset</button></div>
+    </div>
+    <div id="gridColours"></div>
+  </div>
+
+  <div id="pageLight" class="page"></div>
+
+  <div id="pageBox" class="page scroll">
+    <div class="acts2"><button id="shake" type="button">Hold to shake</button><button id="drop" type="button">Drop again</button></div>
+    <div class="set"><span>Toys in box at once</span><div id="countSeg" class="seg"></div></div>
+    <label class="set"><span>All toys: Softness</span><input id="allSoft" type="range" min="0" max="100" step="1" value="28"><output id="allSoftVal">28</output></label>
+    <label class="set"><span>All toys: Bounce</span><input id="allBounce" type="range" min="0" max="100" step="1" value="0"><output id="allBounceVal">0</output></label>
+    <label class="set"><span>Speed</span><input id="speed" type="range" min="0.3" max="2" step="0.1" value="1"><output id="speedVal">1.0</output></label>
+    <label class="set"><span>Sound</span><input id="sound" type="checkbox" checked><output id="soundNote">tap the screen</output></label>
+    <div class="set"><span>Background</span><div id="bgs" class="seg"></div></div>
+    <button id="gyro" class="set" type="button" role="switch" aria-checked="true"><span>Tilt with phone</span><i class="switch"></i></button>
+    <div class="set"><span>Sharpness</span><div id="sharp" class="seg"></div></div>
+    <button id="lowPower" class="set" type="button" role="switch" aria-checked="false"><span>Low power</span><i class="switch"></i></button>
+    <details class="adv"><summary>Advanced</summary>
+    <div class="set"><span>Hand</span><div id="handSeg" class="seg"></div></div>
+    <div class="set"><span>Reflections</span><div id="reflSeg" class="seg"></div></div>
+    <label class="set"><span>Same finish on all</span><select id="efPick"></select></label>
+    <div id="efColRow" class="set"><span>Colours</span><div id="efCol" class="seg"></div></div>
+    <div class="acts2"><button id="exportSet" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Export settings</span></button><button id="importSet" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>Import settings</span></button></div>
+    </details>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <p id="motionNote"></p>
+    <div class="set foot"><span id="readout"></span><button id="reset" type="button">Reset toys</button></div>
+  </div>
+</section>
+
+<div id="depth" aria-hidden="true"></div>
+<div id="load"><div class="bar"><i id="loadBar"></i></div><div id="loadText"></div></div>
+<div id="err"></div>
+<script type="module" src="./main.js"></script>
+</body></html>
